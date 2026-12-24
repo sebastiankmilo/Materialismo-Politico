@@ -1,0 +1,67 @@
+{
+  "id": 4,
+  "nivel": "Básico",
+  "paginas": 304,
+  "paginas_semana": 19,
+  "semanas": 16,
+  "carga_declarada": 402,
+  "paginas_semana_declarada": 25,
+  "archivo": "semestre-4.json",
+  "libros": [
+    {
+      "id": "s4-0",
+      "titulo": "La cuestión judía",
+      "autor": "Karl Marx",
+      "pilar": "filosofia",
+      "paginas": 55,
+      "rango": "1–55",
+      "modalidad": "Troncal",
+      "detalle": "Libro completo.",
+      "objetivo": "Contrastar emancipación política (derechos liberales) y emancipación humana (Dec. 4)."
+    },
+    {
+      "id": "s4-1",
+      "titulo": "Obras escogidas",
+      "autor": "J. V. Stalin",
+      "pilar": "politologia",
+      "paginas": 27,
+      "rango": "20–46",
+      "modalidad": "Transversal · Stalin",
+      "detalle": "«El marxismo y la cuestión nacional» (pp. 20–46)",
+      "objetivo": "Concepto de nación política frente al separatismo y la «autonomía cultural-nacional» (Dec. 3 y 7)."
+    },
+    {
+      "id": "s4-2",
+      "titulo": "Iberofonía y socialismo",
+      "autor": "Santiago Armesilla",
+      "pilar": "politologia",
+      "paginas": 92,
+      "rango": "67–158",
+      "modalidad": "Troncal",
+      "detalle": "Cap. III y IV (pp. 67–158)",
+      "objetivo": "Modernidad que derrotó a la Iberofonía y socialismo como vía de reconstrucción (Dec. 2, 3 y 5)."
+    },
+    {
+      "id": "s4-4",
+      "titulo": "Lo que América le debe a España",
+      "autor": "Marcelo Gullo Omodeo",
+      "pilar": "historia",
+      "paginas": 130,
+      "rango": "",
+      "modalidad": "Troncal",
+      "detalle": "Caps. 4–7 y «Epílogo»",
+      "objetivo": "Legado cultural y político de España en América; desmontar la hispanofobia (Dec. 5 y 7)."
+    },
+    {
+      "id": "s4-6",
+      "titulo": "Diccionario filosófico marxista",
+      "autor": "Edición de 1946",
+      "pilar": "filosofia",
+      "paginas": 0,
+      "rango": "",
+      "modalidad": "Consulta",
+      "detalle": "Consulta permanente (glosario)",
+      "objetivo": "Glosario marxista de apoyo; no cuenta en la carga obligatoria."
+    }
+  ]
+}

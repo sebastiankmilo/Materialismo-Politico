@@ -1,0 +1,89 @@
+{
+  "id": 1,
+  "nivel": "Básico",
+  "paginas": 372,
+  "paginas_semana": 23,
+  "semanas": 16,
+  "carga_declarada": 452,
+  "paginas_semana_declarada": 28,
+  "archivo": "semestre-1.json",
+  "libros": [
+    {
+      "id": "s1-0",
+      "titulo": "Manual de Formación Básica MatPol",
+      "autor": "Mariano Utin",
+      "pilar": "filosofia",
+      "paginas": 50,
+      "rango": "",
+      "modalidad": "Troncal",
+      "detalle": "Prólogo; «Lo básico para empezar»; «¿Qué es el materialismo político?»; «Ontología del MatPol»; «Acerca de la alienación»",
+      "objetivo": "Entrar en el vocabulario del materialismo político y entender por qué se supera el liberalismo y el idealismo (Dec. 2 y 4)."
+    },
+    {
+      "id": "s1-1",
+      "titulo": "Tres fuentes y tres partes integrantes del marxismo",
+      "autor": "V. I. Lenin",
+      "pilar": "filosofia",
+      "paginas": 12,
+      "rango": "1–12",
+      "modalidad": "Transversal · Lenin",
+      "detalle": "Libro completo.",
+      "objetivo": "Ubicar las tres fuentes y partes integrantes del marxismo: base del materialismo histórico que fundamenta la Vanguardia (Dec. 2)."
+    },
+    {
+      "id": "s1-la-politica-en-100-preguntas",
+      "titulo": "La política en 100 preguntas",
+      "autor": "Santiago Javier Armesilla",
+      "pilar": "politologia",
+      "paginas": 85,
+      "rango": "",
+      "modalidad": "Troncal",
+      "detalle": "Partes I–IV (preguntas 1–34)",
+      "objetivo": "Categorías de la politología (sociedad política, Estado, imperio) para pensar la política sin ideologismos (Dec. 2)."
+    },
+    {
+      "id": "s1-3",
+      "titulo": "Manifiesto comunista",
+      "autor": "Karl Marx y Friedrich Engels",
+      "pilar": "politologia",
+      "paginas": 45,
+      "rango": "1–45",
+      "modalidad": "Troncal",
+      "detalle": "Libro completo.",
+      "objetivo": "Punto de partida del comunismo organizado; distinguir izquierda definida de «izquierda indefinida» (Dec. 4 y 8)."
+    },
+    {
+      "id": "s1-4",
+      "titulo": "Iberofonía y socialismo",
+      "autor": "Santiago Armesilla",
+      "pilar": "politologia",
+      "paginas": 58,
+      "rango": "9–66",
+      "modalidad": "Troncal",
+      "detalle": "Cap. I y II (pp. 9–66)",
+      "objetivo": "Conocer el concepto de Iberofonía y el proyecto de Paniberismo Socialista como plataforma geopolítica (Dec. 2 y 3)."
+    },
+    {
+      "id": "s1-5",
+      "titulo": "Historia de Colombia contemporánea",
+      "autor": "Ricardo Arias",
+      "pilar": "historia",
+      "paginas": 68,
+      "rango": "19–86",
+      "modalidad": "Troncal",
+      "detalle": "Introducción y cap. 1 «Los años del cambio» (pp. 19–86)",
+      "objetivo": "Situar la historia contemporánea de la nación política colombiana, base para defender su unidad territorial (Dec. 3)."
+    },
+    {
+      "id": "s1-manual-de-economia-politica",
+      "titulo": "Manual de Economía Política",
+      "autor": "",
+      "pilar": "economia",
+      "paginas": 54,
+      "rango": "11–64",
+      "modalidad": "Transversal · El Capital",
+      "detalle": "Sección 1.ª, caps. I–III: comunidad primitiva, esclavismo y feudalismo (pp. 11–64)",
+      "objetivo": "Propedéutica de El Capital: modos de producción previos al capitalismo (Dec. 6 y 9)."
+    }
+  ]
+}

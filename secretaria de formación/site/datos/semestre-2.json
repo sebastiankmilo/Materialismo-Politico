@@ -1,0 +1,78 @@
+{
+  "id": 2,
+  "nivel": "Básico",
+  "paginas": 405,
+  "paginas_semana": 25,
+  "semanas": 16,
+  "carga_declarada": 467,
+  "paginas_semana_declarada": 29,
+  "archivo": "semestre-2.json",
+  "libros": [
+    {
+      "id": "s2-0",
+      "titulo": "Manual de Formación Básica MatPol",
+      "autor": "Mariano Utin",
+      "pilar": "filosofia",
+      "paginas": 45,
+      "rango": "",
+      "modalidad": "Troncal",
+      "detalle": "Secciones 2 «La economía como política», 3 «Espacio antropológico» y 4 «El Estado»",
+      "objetivo": "Comprender economía y Estado como política real; base de la crítica a la democracia liberal (Dec. 2, 4 y 5)."
+    },
+    {
+      "id": "s2-2",
+      "titulo": "Del socialismo utópico al socialismo científico",
+      "autor": "Friedrich Engels",
+      "pilar": "filosofia",
+      "paginas": 80,
+      "rango": "1–80",
+      "modalidad": "Troncal",
+      "detalle": "Libro completo.",
+      "objetivo": "Distinguir socialismo utópico y científico; descartar el moralismo y el reformismo (Dec. 8)."
+    },
+    {
+      "id": "s2-3",
+      "titulo": "La política en 100 preguntas",
+      "autor": "Santiago Javier Armesilla",
+      "pilar": "politologia",
+      "paginas": 45,
+      "rango": "",
+      "modalidad": "Troncal",
+      "detalle": "Partes V–VI (preguntas 35–50)",
+      "objetivo": "Cuerpo de la sociedad política y tipología de regímenes (Dec. 2 y 5)."
+    },
+    {
+      "id": "s2-4",
+      "titulo": "Historia de Colombia contemporánea",
+      "autor": "Ricardo Arias",
+      "pilar": "historia",
+      "paginas": 86,
+      "rango": "87–172",
+      "modalidad": "Troncal",
+      "detalle": "Cap. 2 «La revolución en marcha…» y cap. 3 «La Violencia» (pp. 87–172)",
+      "objetivo": "Entender la polarización, la violencia y el papel de las clases en la Colombia del siglo XX (Dec. 5 y 6)."
+    },
+    {
+      "id": "s2-5",
+      "titulo": "La economía en 100 preguntas",
+      "autor": "Santiago Javier Armesilla",
+      "pilar": "economia",
+      "paginas": 96,
+      "rango": "",
+      "modalidad": "Troncal",
+      "detalle": "Preguntas 61–100",
+      "objetivo": "Completar el vocabulario económico: mercado, dinero, Estado y ciclos (Dec. 5 y 9)."
+    },
+    {
+      "id": "s2-manual-de-economia-politica",
+      "titulo": "Manual de Economía Política",
+      "autor": "",
+      "pilar": "economia",
+      "paginas": 53,
+      "rango": "65–117",
+      "modalidad": "Transversal · El Capital",
+      "detalle": "Sección 2.ª A, caps. IV–VII: mercancía, dinero, plusvalía (pp. 65–117)",
+      "objetivo": "Propedéutica de El Capital: mercancía, plusvalía y ley económica fundamental (Dec. 5)."
+    }
+  ]
+}

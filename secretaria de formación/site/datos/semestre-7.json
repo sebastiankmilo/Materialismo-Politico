@@ -1,0 +1,89 @@
+{
+  "id": 7,
+  "nivel": "Intermedio",
+  "paginas": 486,
+  "paginas_semana": 30,
+  "semanas": 16,
+  "carga_declarada": 486,
+  "paginas_semana_declarada": 30,
+  "archivo": "semestre-7.json",
+  "libros": [
+    {
+      "id": "s7-0",
+      "titulo": "La enfermedad infantil del izquierdismo",
+      "autor": "V. I. Lenin",
+      "pilar": "politologia",
+      "paginas": 130,
+      "rango": "1–130",
+      "modalidad": "Transversal · Lenin",
+      "detalle": "Libro completo.",
+      "objetivo": "Disciplina, compromisos tácticos y crítica al izquierdismo (Dec. 1 y 8)."
+    },
+    {
+      "id": "s7-1",
+      "titulo": "El mito de la izquierda",
+      "autor": "Gustavo Bueno",
+      "pilar": "politologia",
+      "paginas": 20,
+      "rango": "",
+      "modalidad": "Transversal · Bueno/MatPol",
+      "detalle": "Nota al lector y Preludio «Las izquierdas y el mito de la unidad de la izquierda»",
+      "objetivo": "Fundamentar por qué es imposible la unidad de la izquierda (Dec. 4 y 8)."
+    },
+    {
+      "id": "s7-2",
+      "titulo": "Dialéctica de la naturaleza",
+      "autor": "Friedrich Engels",
+      "pilar": "filosofia",
+      "paginas": 25,
+      "rango": "",
+      "modalidad": "Troncal",
+      "detalle": "«Introducción»",
+      "objetivo": "Relación entre materialismo y ciencias realmente existentes (Dec. 2 y 9)."
+    },
+    {
+      "id": "s7-3",
+      "titulo": "El Capital, tomo I",
+      "autor": "Karl Marx",
+      "pilar": "economia",
+      "paginas": 110,
+      "rango": "",
+      "modalidad": "Transversal · El Capital",
+      "detalle": "Sección 4.ª, cap. 13 «Maquinaria y gran industria»",
+      "objetivo": "Fuerzas productivas, maquinaria y proletariado; desarrollo tecnocientífico sin tecnocracia (Dec. 9)."
+    },
+    {
+      "id": "s7-4",
+      "titulo": "Historia de Colombia contemporánea",
+      "autor": "Ricardo Arias",
+      "pilar": "historia",
+      "paginas": 42,
+      "rango": "247–288",
+      "modalidad": "Troncal",
+      "detalle": "Cap. 5 «La Constitución de 1991 y su legado» y «Consideraciones finales» (pp. 247–288)",
+      "objetivo": "Cerrar el panorama histórico colombiano contemporáneo (Dec. 3)."
+    },
+    {
+      "id": "s7-5",
+      "titulo": "Iberofonía y socialismo",
+      "autor": "Santiago Armesilla",
+      "pilar": "politologia",
+      "paginas": 34,
+      "rango": "159–192",
+      "modalidad": "Troncal",
+      "detalle": "Cap. V, VI y Epílogo (pp. 159–192)",
+      "objetivo": "Geopolítica de la Iberofonía y universalismo iberófono contra la globalización (Dec. 2, 3 y 4)."
+    },
+    {
+      "id": "s7-6",
+      "titulo": "La política en 100 preguntas",
+      "autor": "Santiago Javier Armesilla",
+      "pilar": "politologia",
+      "paginas": 125,
+      "rango": "",
+      "modalidad": "Troncal",
+      "detalle": "Partes VII en adelante (preguntas 51–100)",
+      "objetivo": "Comparación entre sociedades políticas, imperios y relaciones internacionales (Dec. 3 y 10)."
+    }
+  ]
+}

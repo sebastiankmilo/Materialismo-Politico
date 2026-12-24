@@ -1,0 +1,78 @@
+{
+  "id": 3,
+  "nivel": "Básico",
+  "paginas": 301,
+  "paginas_semana": 19,
+  "semanas": 16,
+  "carga_declarada": 355,
+  "paginas_semana_declarada": 22,
+  "archivo": "semestre-3.json",
+  "libros": [
+    {
+      "id": "s3-0",
+      "titulo": "Manual de Formación Básica MatPol",
+      "autor": "Mariano Utin",
+      "pilar": "filosofia",
+      "paginas": 50,
+      "rango": "",
+      "modalidad": "Troncal",
+      "detalle": "Secciones 5 «Modelo canónico de Estado. Capas y ramas», 6 «Origen del Estado» y 7 «Orígenes del capitalismo»",
+      "objetivo": "Aprender el modelo de capas y ramas del poder político y el origen del capitalismo (Dec. 2 y 5)."
+    },
+    {
+      "id": "s3-1",
+      "titulo": "Tesis sobre Feuerbach",
+      "autor": "Karl Marx",
+      "pilar": "filosofia",
+      "paginas": 5,
+      "rango": "1–5",
+      "modalidad": "Troncal",
+      "detalle": "Libro completo.",
+      "objetivo": "Fijar la tesis materialista de la práctica frente al idealismo y el contemplativismo (Dec. 4)."
+    },
+    {
+      "id": "s3-2",
+      "titulo": "Obras escogidas",
+      "autor": "J. V. Stalin",
+      "pilar": "politologia",
+      "paginas": 41,
+      "rango": "54–94",
+      "modalidad": "Transversal · Stalin",
+      "detalle": "«Los fundamentos del leninismo» (pp. 54–94)",
+      "objetivo": "Método, dictadura del proletariado, partido y estrategia: primer contacto con las Obras escogidas (Dec. 1 y 5)."
+    },
+    {
+      "id": "s3-3",
+      "titulo": "Socialismo y anarquismo",
+      "autor": "V. I. Lenin",
+      "pilar": "politologia",
+      "paginas": 40,
+      "rango": "1–40",
+      "modalidad": "Transversal · Lenin",
+      "detalle": "Libro completo.",
+      "objetivo": "Distinguir marxismo-leninismo de anarquismo y espontaneísmo (Dec. 1 y 4)."
+    },
+    {
+      "id": "s3-5",
+      "titulo": "Crítica del programa de Gotha",
+      "autor": "Karl Marx",
+      "pilar": "economia",
+      "paginas": 55,
+      "rango": "1–55",
+      "modalidad": "Troncal",
+      "detalle": "Libro completo.",
+      "objetivo": "Primera lectura de Marx sobre Estado de transición, trabajo y distribución (Dec. 5 y 6)."
+    },
+    {
+      "id": "s3-6",
+      "titulo": "Lo que América le debe a España",
+      "autor": "Marcelo Gullo Omodeo",
+      "pilar": "historia",
+      "paginas": 110,
+      "rango": "",
+      "modalidad": "Troncal",
+      "detalle": "«La falsa historia es el origen de la falsa política» y caps. 1–3",
+      "objetivo": "Introducir la doble lucha contra la Leyenda Negra y la unidad histórica de la Hispanidad (Dec. 5 y 7)."
+    }
+  ]
+}

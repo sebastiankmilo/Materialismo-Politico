@@ -1,0 +1,67 @@
+{
+  "id": 8,
+  "nivel": "Intermedio",
+  "paginas": 407,
+  "paginas_semana": 25,
+  "semanas": 16,
+  "carga_declarada": 407,
+  "paginas_semana_declarada": 25,
+  "archivo": "semestre-8.json",
+  "libros": [
+    {
+      "id": "s8-0",
+      "titulo": "Imperialismo, fase superior del capitalismo",
+      "autor": "V. I. Lenin",
+      "pilar": "politologia",
+      "paginas": 130,
+      "rango": "1–130",
+      "modalidad": "Transversal · Lenin",
+      "detalle": "Libro completo.",
+      "objetivo": "Imperialismo angloestadounidense y capital financiero (Dec. 3 y 4)."
+    },
+    {
+      "id": "s8-1",
+      "titulo": "El Capital, tomo I",
+      "autor": "Karl Marx",
+      "pilar": "economia",
+      "paginas": 65,
+      "rango": "",
+      "modalidad": "Transversal · El Capital",
+      "detalle": "Sección 8.ª, caps. 24 «La llamada acumulación originaria» y 25 «Teoría moderna de la colonización»",
+      "objetivo": "Origen violento del capitalismo y colonización: sección histórica de El Capital (Dec. 5)."
+    },
+    {
+      "id": "s8-2",
+      "titulo": "Manual de Economía Política",
+      "autor": "",
+      "pilar": "economia",
+      "paginas": 42,
+      "rango": "179–220",
+      "modalidad": "Transversal · El Capital",
+      "detalle": "Sección 2.ª A, caps. XIII–XVI: renta del suelo, renta nacional, reproducción y crisis (pp. 179–220)",
+      "objetivo": "Reproducción del capital social y crisis; cierre de la propedéutica económica (Dec. 5 y 9)."
+    },
+    {
+      "id": "s8-3",
+      "titulo": "Nada por lo que pedir perdón",
+      "autor": "Marcelo Gullo Omodeo",
+      "pilar": "historia",
+      "paginas": 100,
+      "rango": "",
+      "modalidad": "Troncal",
+      "detalle": "Caps. 9–11 y «Epílogo»",
+      "objetivo": "Cierre de la unidad histórica: Foro de São Paulo, España y «no hay patria sin historia» (Dec. 3 y 5)."
+    },
+    {
+      "id": "s8-4",
+      "titulo": "La vuelta del revés de Marx",
+      "autor": "Santiago Armesilla",
+      "pilar": "filosofia",
+      "paginas": 70,
+      "rango": "",
+      "modalidad": "Transversal · Bueno/MatPol",
+      "detalle": "Prólogo, Introducción y Cap. I «El materialismo político como “vuelta del revés de Marx”»",
+      "objetivo": "Ver la integración dialéctica de materialismo filosófico y materialismo histórico (Dec. 2)."
+    }
+  ]
+}

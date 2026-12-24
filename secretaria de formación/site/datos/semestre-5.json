@@ -1,0 +1,56 @@
+{
+  "id": 5,
+  "nivel": "Intermedio",
+  "paginas": 421,
+  "paginas_semana": 26,
+  "semanas": 16,
+  "carga_declarada": 421,
+  "paginas_semana_declarada": 26,
+  "archivo": "semestre-5.json",
+  "libros": [
+    {
+      "id": "s5-0",
+      "titulo": "Qué hacer",
+      "autor": "V. I. Lenin",
+      "pilar": "politologia",
+      "paginas": 135,
+      "rango": "",
+      "modalidad": "Transversal · Lenin",
+      "detalle": "Caps. I–III",
+      "objetivo": "Partido de vanguardia, conciencia y política tradeunionista frente a la socialdemócrata (Dec. 1 y 8)."
+    },
+    {
+      "id": "s5-1",
+      "titulo": "La ideología alemana",
+      "autor": "Karl Marx y Friedrich Engels",
+      "pilar": "filosofia",
+      "paginas": 95,
+      "rango": "",
+      "modalidad": "Troncal",
+      "detalle": "Cap. I «Feuerbach. Oposición entre las concepciones materialista e idealista»",
+      "objetivo": "Fundamento del materialismo histórico y crítica a los idealismos (Dec. 2 y 4)."
+    },
+    {
+      "id": "s5-2",
+      "titulo": "Nada por lo que pedir perdón",
+      "autor": "Marcelo Gullo Omodeo",
+      "pilar": "historia",
+      "paginas": 130,
+      "rango": "",
+      "modalidad": "Troncal",
+      "detalle": "Prólogo, Introducción y caps. 1–4",
+      "objetivo": "Responder a la Leyenda Negra hispanófoba con argumento histórico (Dec. 5)."
+    },
+    {
+      "id": "s5-3",
+      "titulo": "Manual de Economía Política",
+      "autor": "",
+      "pilar": "economia",
+      "paginas": 61,
+      "rango": "118–178",
+      "modalidad": "Transversal · El Capital",
+      "detalle": "Sección 2.ª A, caps. VIII–XII: salario, acumulación, ciclo, ganancia, crédito (pp. 118–178)",
+      "objetivo": "Salario, acumulación y ganancia media como base del control obrero del excedente (Dec. 5 y 6)."
+    }
+  ]
+}
