@@ -1,0 +1,167 @@
+{
+  "descripcion": "Catálogo de obras para importar_propuesta.py. 'claves' son fragmentos del nombre de archivo (minúsculas, sin acentos, solo letras y números) que identifican la obra; el script usa la primera coincidencia. Agrega aquí las obras nuevas antes de importar.",
+  "obras": [
+    {
+      "claves": ["manualformacionbasicamatpol"],
+      "titulo": "Manual de Formación Básica MatPol",
+      "autor": "Mariano Utin",
+      "etiqueta": "Manual MatPol"
+    },
+    {
+      "claves": ["tresfuentesytrespartesintegrantesdelmarxismo", "tresfuentesytrespartes"],
+      "titulo": "Tres fuentes y tres partes integrantes del marxismo",
+      "autor": "V. I. Lenin",
+      "etiqueta": "Tres fuentes"
+    },
+    {
+      "claves": ["queeslaciencia"],
+      "titulo": "¿Qué es la ciencia?",
+      "autor": "Gustavo Bueno",
+      "etiqueta": "¿Qué es la ciencia?"
+    },
+    {
+      "claves": ["manifiestocomunista", "manifiestodelpartidocomunista"],
+      "titulo": "Manifiesto comunista",
+      "autor": "Karl Marx y Friedrich Engels",
+      "etiqueta": "Manifiesto comunista"
+    },
+    {
+      "claves": ["iberofoniaysocialismo"],
+      "titulo": "Iberofonía y socialismo",
+      "autor": "Santiago Armesilla",
+      "etiqueta": "Iberofonía"
+    },
+    {
+      "claves": ["historiadecolombiacontemporanea"],
+      "titulo": "Historia de Colombia contemporánea",
+      "autor": "Ricardo Arias",
+      "etiqueta": "Historia Colombia"
+    },
+    {
+      "claves": ["laeconomiaen100preguntas"],
+      "titulo": "La economía en 100 preguntas",
+      "autor": "Santiago Javier Armesilla",
+      "etiqueta": "Economía 100p"
+    },
+    {
+      "claves": ["delsocialismoutopicoalsocialismocientifico"],
+      "titulo": "Del socialismo utópico al socialismo científico",
+      "autor": "Friedrich Engels",
+      "etiqueta": "Socialismo utópico"
+    },
+    {
+      "claves": ["lapoliticaen100preguntas"],
+      "titulo": "La política en 100 preguntas",
+      "autor": "Santiago Javier Armesilla",
+      "etiqueta": "Política 100p"
+    },
+    {
+      "claves": ["tesissobrefeuerbach"],
+      "titulo": "Tesis sobre Feuerbach",
+      "autor": "Karl Marx",
+      "etiqueta": "Tesis Feuerbach"
+    },
+    {
+      "claves": ["obrasescogidas"],
+      "titulo": "Obras escogidas",
+      "autor": "J. V. Stalin",
+      "etiqueta": "Obras escogidas"
+    },
+    {
+      "claves": ["socialismoyanarquismo"],
+      "titulo": "Socialismo y anarquismo",
+      "autor": "V. I. Lenin",
+      "etiqueta": "Soc. y anarquismo"
+    },
+    {
+      "claves": ["manualdeeconomapolt", "manualdeeconomiapolitica"],
+      "titulo": "Manual de Economía Política",
+      "autor": "",
+      "etiqueta": "Manual Economía"
+    },
+    {
+      "claves": ["criticadelprogramadegotha"],
+      "titulo": "Crítica del programa de Gotha",
+      "autor": "Karl Marx",
+      "etiqueta": "Crítica de Gotha"
+    },
+    {
+      "claves": ["loqueamericaledebeaespana"],
+      "titulo": "Lo que América le debe a España",
+      "autor": "Marcelo Gullo Omodeo",
+      "etiqueta": "Gullo: América"
+    },
+    {
+      "claves": ["lacuestionjudia"],
+      "titulo": "La cuestión judía",
+      "autor": "Karl Marx",
+      "etiqueta": "Cuestión judía"
+    },
+    {
+      "claves": ["diccionariofilosoficomarxista"],
+      "titulo": "Diccionario filosófico marxista",
+      "autor": "Edición de 1946",
+      "etiqueta": "Diccionario"
+    },
+    {
+      "claves": ["quehacer"],
+      "titulo": "Qué hacer",
+      "autor": "V. I. Lenin",
+      "etiqueta": "Qué hacer"
+    },
+    {
+      "claves": ["ideologiaalemana"],
+      "titulo": "La ideología alemana",
+      "autor": "Karl Marx y Friedrich Engels",
+      "etiqueta": "Ideología alemana"
+    },
+    {
+      "claves": ["nadaporloquepedirperdon"],
+      "titulo": "Nada por lo que pedir perdón",
+      "autor": "Marcelo Gullo Omodeo",
+      "etiqueta": "Nada que perdonar"
+    },
+    {
+      "claves": ["panfletocontralademocraciarealmenteexistente"],
+      "titulo": "Panfleto contra la democracia realmente existente",
+      "autor": "Gustavo Bueno",
+      "etiqueta": "Panfleto democrático"
+    },
+    {
+      "claves": ["elcapitaltomo"],
+      "titulo": "El Capital, tomo I",
+      "autor": "Karl Marx",
+      "etiqueta": "El Capital I"
+    },
+    {
+      "claves": ["enfermedadinfantildelizquierdismo"],
+      "titulo": "La enfermedad infantil del izquierdismo",
+      "autor": "V. I. Lenin",
+      "etiqueta": "Enfermedad infantil"
+    },
+    {
+      "claves": ["elmitodelaizquierda"],
+      "titulo": "El mito de la izquierda",
+      "autor": "Gustavo Bueno",
+      "etiqueta": "Mito de la izquierda"
+    },
+    {
+      "claves": ["dialecticadelanaturaleza"],
+      "titulo": "Dialéctica de la naturaleza",
+      "autor": "Friedrich Engels",
+      "etiqueta": "Dialéctica"
+    },
+    {
+      "claves": ["imperialismofasesuperiordelcapitalismo"],
+      "titulo": "Imperialismo, fase superior del capitalismo",
+      "autor": "V. I. Lenin",
+      "etiqueta": "Imperialismo"
+    },
+    {
+      "claves": ["lavueltadelrevesdemarx"],
+      "titulo": "La vuelta del revés de Marx",
+      "autor": "Santiago Armesilla",
+      "etiqueta": "Vuelta del revés"
+    }
+  ]
+}

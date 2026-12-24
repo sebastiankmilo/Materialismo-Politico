@@ -1,0 +1,17 @@
+{
+  "titulo": "Plan de formación en el materialismo político: Colombia",
+  "descripcion": "Propuesta base (Angie Sánchez, 2026-11-24), importada desde la propuesta en Markdown. Un JSON por semestre y las lecturas sin semestre en pendientes.json.",
+  "fuente": "fuente/propuesta-base-de-formacion.md",
+  "generado_por": "datos/importar_propuesta.py",
+  "archivos": [
+    "semestre-1.json",
+    "semestre-2.json",
+    "semestre-3.json",
+    "semestre-4.json",
+    "semestre-5.json",
+    "semestre-6.json",
+    "semestre-7.json",
+    "semestre-8.json"
+  ],
+  "pendientes": "pendientes.json"
+}

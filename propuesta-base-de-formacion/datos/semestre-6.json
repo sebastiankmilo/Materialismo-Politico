@@ -1,0 +1,78 @@
+{
+  "id": 6,
+  "nivel": "Intermedio",
+  "paginas": 457,
+  "paginas_semana": 29,
+  "semanas": 16,
+  "carga_declarada": 457,
+  "paginas_semana_declarada": 29,
+  "archivo": "semestre-6.json",
+  "libros": [
+    {
+      "id": "s6-0",
+      "titulo": "Qué hacer",
+      "autor": "V. I. Lenin",
+      "pilar": "politologia",
+      "paginas": 85,
+      "rango": "",
+      "modalidad": "Transversal · Lenin",
+      "detalle": "Caps. IV–V y Conclusión",
+      "objetivo": "Organización de revolucionarios y órgano político nacional; centralismo democrático (Dec. 1 y 6)."
+    },
+    {
+      "id": "s6-1",
+      "titulo": "Panfleto contra la democracia realmente existente",
+      "autor": "Gustavo Bueno",
+      "pilar": "politologia",
+      "paginas": 70,
+      "rango": "15–84",
+      "modalidad": "Transversal · Bueno/MatPol",
+      "detalle": "Preludio, cap. I y cap. II (pp. 15–84)",
+      "objetivo": "Crítica a la «democracia realmente existente» y al fundamentalismo democrático (Dec. 4 y 5)."
+    },
+    {
+      "id": "s6-2",
+      "titulo": "Obras escogidas",
+      "autor": "J. V. Stalin",
+      "pilar": "politologia",
+      "paginas": 28,
+      "rango": "121–148",
+      "modalidad": "Transversal · Stalin",
+      "detalle": "«Cuestiones del leninismo» (pp. 121–148)",
+      "objetivo": "Revolución proletaria, partido y edificación socialista en un solo país (Dec. 1 y 5)."
+    },
+    {
+      "id": "s6-3",
+      "titulo": "El Capital, tomo I",
+      "autor": "Karl Marx",
+      "pilar": "economia",
+      "paginas": 70,
+      "rango": "",
+      "modalidad": "Transversal · El Capital",
+      "detalle": "Sección 3.ª, cap. 8 «La jornada de trabajo»",
+      "objetivo": "Sección histórico-política de El Capital: la lucha obrera por la jornada (Dec. 6)."
+    },
+    {
+      "id": "s6-4",
+      "titulo": "Nada por lo que pedir perdón",
+      "autor": "Marcelo Gullo Omodeo",
+      "pilar": "historia",
+      "paginas": 130,
+      "rango": "",
+      "modalidad": "Troncal",
+      "detalle": "Caps. 5–8",
+      "objetivo": "Desmontar los imperios «jueces» (Inglaterra, Holanda, EE. UU.) y su esclavismo (Dec. 3 y 5)."
+    },
+    {
+      "id": "s6-5",
+      "titulo": "Historia de Colombia contemporánea",
+      "autor": "Ricardo Arias",
+      "pilar": "historia",
+      "paginas": 74,
+      "rango": "173–246",
+      "modalidad": "Troncal",
+      "detalle": "Cap. 4 «Del Frente Nacional a la Constitución de 1991» (pp. 173–246)",
+      "objetivo": "Conflicto armado y régimen político colombiano desde la dictadura de la burguesía (Dec. 3 y 5)."
+    }
+  ]
+}

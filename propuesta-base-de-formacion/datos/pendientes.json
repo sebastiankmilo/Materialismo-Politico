@@ -1,0 +1,42 @@
+{
+  "lecturas": [
+    {
+      "id": "pend-que-es-la-ciencia",
+      "titulo": "¿Qué es la ciencia?",
+      "autor": "Gustavo Bueno",
+      "pilar": "filosofia",
+      "paginas": 75,
+      "rango": "",
+      "modalidad": "Transversal · Bueno/MatPol",
+      "detalle": "Segunda mitad del libro (archivo pendiente, ver S1)",
+      "objetivo": "Ciencia y materialismo: base para el desarrollo tecnocientífico al servicio de los trabajadores (Dec. 2 y 9).",
+      "pendiente": true,
+      "bloque_tabla": "S2"
+    },
+    {
+      "id": "pend-que-es-la-ciencia-2",
+      "titulo": "¿Qué es la ciencia?",
+      "autor": "Gustavo Bueno",
+      "pilar": "filosofia",
+      "paginas": 75,
+      "rango": "",
+      "modalidad": "Transversal · Bueno/MatPol",
+      "detalle": "Primera mitad del libro (el corte exacto por capítulos se fija al contar con el archivo). No está en el Excel ni en el Drive: hay que subirlo a la biblioteca antes de iniciar S1",
+      "objetivo": "Qué es la ciencia desde el materialismo filosófico, para ubicar el racionalismo y las ciencias realmente existentes sin caer en cientificismo (Dec. 2 y 9).",
+      "pendiente": true,
+      "bloque_tabla": "S2"
+    },
+    {
+      "id": "pend-la-economia-en-100-preguntas",
+      "titulo": "La economía en 100 preguntas",
+      "autor": "Santiago Javier Armesilla",
+      "pilar": "economia",
+      "paginas": 144,
+      "rango": "",
+      "modalidad": "Troncal",
+      "detalle": "Preguntas 1–60",
+      "objetivo": "Vocabulario económico básico para reconocer el conflicto capital-trabajo y la extracción de plusvalor (Dec. 5 y 6).",
+      "bloque_tabla": "S3"
+    }
+  ]
+}
