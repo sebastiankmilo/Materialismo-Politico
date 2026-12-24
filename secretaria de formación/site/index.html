@@ -452,6 +452,8 @@ window.__DATOS_RESPALDO__ = {"semestres": [{"id": 1, "nivel": "Básico", "pagina
 
   var filters = { level: 'all', pillar: 'all', q: '' };
   var selectedSem = null;
+  var focusedSem = null;
+  var keyboardNav = false;
   var selectedWork = null;
   var hoverNode = null;
   var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -735,7 +737,7 @@ window.__DATOS_RESPALDO__ = {"semestres": [{"id": 1, "nivel": "Básico", "pagina
   }
 
   function renderRecurrent(){
-    var s = SEM_BY_ID[selectedSem];
+    var s = SEM_BY_ID[focusedSem !== null ? focusedSem : selectedSem];
     var titles = null;
     if (s) {
       titles = {};
@@ -966,6 +968,17 @@ window.__DATOS_RESPALDO__ = {"semestres": [{"id": 1, "nivel": "Básico", "pagina
   }
 
   function bind(){
+    document.addEventListener('keydown', function(e){
+      if (e.key === 'Tab') keyboardNav = true;
+    }, true);
+    document.addEventListener('pointerdown', function(){
+      keyboardNav = false;
+      if (focusedSem !== null) {
+        focusedSem = null;
+        renderRecurrent();
+      }
+    }, true);
+
     document.getElementById('levelTabs').addEventListener('click', function(e){
       var b = e.target.closest('button');
       if (!b) return;
@@ -996,7 +1009,19 @@ window.__DATOS_RESPALDO__ = {"semestres": [{"id": 1, "nivel": "Básico", "pagina
       }
     });
 
-    /* rail */
+    /* rail: el foco de teclado previsualiza el semestre sin seleccionarlo */
+    railEl.addEventListener('focusin', function(e){
+      if (!keyboardNav) return;
+      var b = e.target.closest('.rail-item');
+      if (!b) return;
+      focusedSem = +b.dataset.sem;
+      renderRecurrent();
+    });
+    railEl.addEventListener('focusout', function(e){
+      if (!e.target.closest('.rail-item') || focusedSem === null) return;
+      focusedSem = null;
+      renderRecurrent();
+    });
     railEl.addEventListener('click', function(e){
       var b = e.target.closest('.rail-item');
       if (!b) return;
@@ -1065,14 +1090,17 @@ window.__DATOS_RESPALDO__ = {"semestres": [{"id": 1, "nivel": "Básico", "pagina
       applyGraphState();
     });
     svg.addEventListener('focusin', function(e){
-      var g = e.target.closest ? e.target.closest('.g-node') : null;
+      if (!keyboardNav) return;
+      var g = e.target.closest ? e.target.closest('.g-node[data-type="sem"]') : null;
       if (!g) return;
-      hoverNode = nodeInfo(g);
-      applyGraphState();
+      focusedSem = +g.dataset.sem;
+      renderRecurrent();
     });
-    svg.addEventListener('focusout', function(){
-      hoverNode = null;
-      applyGraphState();
+    svg.addEventListener('focusout', function(e){
+      var g = e.target.closest ? e.target.closest('.g-node[data-type="sem"]') : null;
+      if (!g || focusedSem === null) return;
+      focusedSem = null;
+      renderRecurrent();
     });
 
     /* graph click */
@@ -1085,6 +1113,8 @@ window.__DATOS_RESPALDO__ = {"semestres": [{"id": 1, "nivel": "Básico", "pagina
           renderInfo();
           applyGraphState();
           renderRecurrent();
+        } else if (selectedSem !== null) {
+          setSelectedSem(null);
         }
         return;
       }
