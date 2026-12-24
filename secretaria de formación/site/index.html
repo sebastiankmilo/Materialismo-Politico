@@ -106,7 +106,7 @@
   #graph .g-link.is-related{opacity:.78}
   #graph .g-spine.is-related{opacity:.8}
   #graph.has-focus .g-node{opacity:.16}
-  #graph.has-focus .g-node.is-focus{opacity:1}
+  #graph.has-focus .g-node.is-focus,#graph.has-focus .g-node.is-selected{opacity:1}
   #graph.has-focus .g-link{opacity:.05}
   #graph.has-focus .g-link.is-focus{opacity:.95}
   #graph.has-focus .g-spine{opacity:.2}
@@ -114,6 +114,7 @@
   #graph .g-node.is-dim{opacity:.13}
   #graph .g-link.is-dim{opacity:.03}
   #graph .g-spine.is-dim{opacity:.08}
+  #graph .g-node:focus{opacity:1}
   #graph .is-dim{pointer-events:none}
 
   .sem-disc{fill:var(--paper);stroke-width:2.5;transition:stroke-width .2s ease}
@@ -122,10 +123,9 @@
   .sem-id{font-family:var(--serif);font-size:20px;font-weight:700;fill:var(--ink)}
   .sem-label{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;fill:#686d62}
   .sem-pages{font-size:11px;fill:#686d62}
-  .sem-node.is-selected .sem-disc,.sem-node.is-focus .sem-disc{stroke-width:4.5}
-  .sem-node.is-selected.is-level-2 .sem-disc{stroke-width:2.5}
-  .sem-node.is-selected.is-level-2 .sem-prog-bg{stroke:var(--ink-soft);stroke-width:5.5}
-  .sem-node.is-selected.is-level-2 .sem-prog{stroke:var(--ink);stroke-width:5.5}
+  .sem-node.is-selected .sem-disc{stroke-width:4.5}
+  .sem-node.is-selected.is-isolated .sem-prog-bg{stroke:var(--line-soft);stroke-width:5.5}
+  .sem-node.is-selected.is-isolated .sem-prog{stroke:var(--ok);stroke-width:5.5}
 
   .work-dot{stroke:var(--paper);stroke-width:2}
   .work-halo{fill:none;stroke-width:2.5;opacity:0;transition:opacity .2s ease}
@@ -674,25 +674,28 @@ window.__DATOS_RESPALDO__ = {"semestres": [{"id": 1, "nivel": "Básico", "pagina
 
   function applyGraphState(){
     computeActive();
-    var hoverKey = hoverNode ? hoverNode : null;
-    var hoverWork = hoverKey || (selectedWork ? { type: 'work', key: selectedWork } : null);
+    var hoverTarget = hoverNode || null;
+    var pinnedTarget = (!hoverTarget && selectedWork) ? { type: 'work', key: selectedWork } : null;
+    var keyboardTarget = (!hoverTarget && !pinnedTarget && focusedSem !== null) ? { type: 'sem', key: focusedSem } : null;
     var selectedB = selectedSem !== null && selectedLevel === 2;
-    var strong = hoverWork || (selectedB ? { type: 'sem', key: selectedSem } : null);
+    var isolatedTarget = (!hoverTarget && !pinnedTarget && !keyboardTarget && selectedB) ? { type: 'sem', key: selectedSem } : null;
+    var strong = hoverTarget || pinnedTarget || keyboardTarget || isolatedTarget;
     var focus = strong ? focusSets(strong) : { semSet: new Set(), workSet: new Set(), linkSet: new Set(), spineSet: new Set() };
-    var hasFocus = !!strong;
-    var selectedIsolation = selectedB && !hoverWork;
-
+    var hasFocus = !!(strong && (focus.semSet.size || focus.workSet.size || focus.linkSet.size || focus.spineSet.size));
     var related = (!hasFocus && selectedSem) ? focusSets({ type: 'sem', key: selectedSem }) : null;
 
     svg.classList.toggle('has-focus', hasFocus);
 
     Array.prototype.forEach.call(svg.querySelectorAll('.g-node[data-type="sem"]'), function(g){
       var id = +g.dataset.sem;
-      var isolationSem = selectedIsolation && id === selectedSem;
+      var s = SEM_BY_ID[id];
       g.classList.toggle('is-dim', !ACTIVE.sems.has(id));
       g.classList.toggle('is-focus', hasFocus && focus.semSet.has(id));
-      g.classList.toggle('is-selected', id === selectedSem && (!hasFocus || isolationSem));
-      g.classList.toggle('is-level-2', id === selectedSem && selectedLevel === 2);
+      g.classList.toggle('is-selected', id === selectedSem);
+      g.classList.toggle('is-isolated', id === selectedSem && selectedLevel === 2);
+      g.setAttribute('aria-label', 'Semestre ' + s.id + ', nivel ' + s.level + ', ' + s.pages + ' páginas' +
+        (id === selectedSem ? ', ' + (selectedLevel === 2 ? 'aislado' : 'seleccionado') : '') +
+        '. Abrir lecturas del semestre.');
     });
     Array.prototype.forEach.call(svg.querySelectorAll('.g-node[data-type="work"]'), function(g){
       var id = g.dataset.work;
@@ -1006,6 +1009,7 @@ window.__DATOS_RESPALDO__ = {"semestres": [{"id": 1, "nivel": "Básico", "pagina
       if (focusedSem !== null) {
         focusedSem = null;
         renderRecurrent();
+        applyGraphState();
       }
     }, true);
 
@@ -1046,11 +1050,13 @@ window.__DATOS_RESPALDO__ = {"semestres": [{"id": 1, "nivel": "Básico", "pagina
       if (!b) return;
       focusedSem = +b.dataset.sem;
       renderRecurrent();
+      applyGraphState();
     });
     railEl.addEventListener('focusout', function(e){
       if (!e.target.closest('.rail-item') || focusedSem === null) return;
       focusedSem = null;
       renderRecurrent();
+      applyGraphState();
     });
     railEl.addEventListener('click', function(e){
       var b = e.target.closest('.rail-item');
@@ -1133,12 +1139,14 @@ window.__DATOS_RESPALDO__ = {"semestres": [{"id": 1, "nivel": "Básico", "pagina
       if (!g) return;
       focusedSem = +g.dataset.sem;
       renderRecurrent();
+      applyGraphState();
     });
     svg.addEventListener('focusout', function(e){
       var g = e.target.closest ? e.target.closest('.g-node[data-type="sem"]') : null;
       if (!g || focusedSem === null) return;
       focusedSem = null;
       renderRecurrent();
+      applyGraphState();
     });
 
     /* graph click */
