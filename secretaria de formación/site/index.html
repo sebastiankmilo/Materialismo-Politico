@@ -733,18 +733,21 @@ window.__DATOS_RESPALDO__ = {"semestres": [{"id": 1, "nivel": "Básico", "pagina
     var titles = {};
     if (s) booksOf(s).forEach(function(b){ titles[b.title] = true; });
     var list = WORKS.filter(function(w){
-        return w.apps.length > 1 && ACTIVE.works.has(w.id) && titles[w.title];
+        return ACTIVE.works.has(w.id) && titles[w.title];
       })
-      .sort(function(a, b){ return (b.apps.length - a.apps.length) || (b.pages - a.pages); })
-      .slice(0, 8);
+      .sort(function(a, b){ return (b.apps.length - a.apps.length) || (b.pages - a.pages); });
     var titleEl = document.getElementById('recTitle');
-    if (titleEl) titleEl.textContent = s ? ('Obras de S' + s.id + ' que vuelven') : 'Obras que vuelven';
+    if (titleEl) {
+      titleEl.textContent = s ? ('Obras de S' + s.id) : 'Obras';
+      titleEl.title = 'Todas las lecturas del semestre; ×N indica que la obra vuelve en N semestres.';
+    }
     if (!list.length) {
-      recurrentList.innerHTML = '<span class="rec-none">Ninguna obra de este semestre se repite con el filtro actual.</span>';
+      recurrentList.innerHTML = '<span class="rec-none">No hay lecturas de este semestre con el filtro actual.</span>';
       return;
     }
     recurrentList.innerHTML = list.map(function(w){
-      return '<button type="button" class="rec-btn' + (selectedWork === w.id ? ' is-active' : '') + '" data-work="' + w.id + '">' + esc(w.short) + ' <span class="rec-count">×' + w.apps.length + '</span></button>';
+      return '<button type="button" class="rec-btn' + (selectedWork === w.id ? ' is-active' : '') + '" data-work="' + w.id + '" title="' + esc(w.title) + '">' + esc(w.short) +
+        (w.apps.length > 1 ? ' <span class="rec-count">×' + w.apps.length + '</span>' : '') + '</button>';
     }).join('');
   }
 
