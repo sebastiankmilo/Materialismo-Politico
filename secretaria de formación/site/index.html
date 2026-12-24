@@ -913,6 +913,17 @@ window.__DATOS_RESPALDO__ = {"semestres": [{"id": 1, "nivel": "Básico", "pagina
     renderRecurrent();
   }
 
+  function deselectOneLevel(){
+    if (selectedWork) {
+      selectedWork = null;
+      renderInfo();
+      applyGraphState();
+      renderRecurrent();
+    } else if (selectedSem !== null) {
+      setSelectedSem(null);
+    }
+  }
+
   function refresh(){
     var s = SEM_BY_ID[selectedSem];
     var visibleSems = SEMESTERS.filter(function(x){ return levelMatch(x) && booksOf(x).length > 0; });
@@ -1089,6 +1100,15 @@ window.__DATOS_RESPALDO__ = {"semestres": [{"id": 1, "nivel": "Básico", "pagina
       hoverNode = null;
       applyGraphState();
     });
+
+    /* clic en el vacío de la sección del mapa (fuera de nodos y botones) */
+    var mapSection = document.getElementById('mapa');
+    if (mapSection) {
+      mapSection.addEventListener('click', function(e){
+        if (e.target.closest('button, a, input, select, textarea, label, .g-node, #graph')) return;
+        deselectOneLevel();
+      });
+    }
     svg.addEventListener('focusin', function(e){
       if (!keyboardNav) return;
       var g = e.target.closest ? e.target.closest('.g-node[data-type="sem"]') : null;
@@ -1108,14 +1128,7 @@ window.__DATOS_RESPALDO__ = {"semestres": [{"id": 1, "nivel": "Básico", "pagina
       if (dragMoved) return;
       var g = e.target.closest ? e.target.closest('.g-node') : null;
       if (!g) {
-        if (selectedWork) {
-          selectedWork = null;
-          renderInfo();
-          applyGraphState();
-          renderRecurrent();
-        } else if (selectedSem !== null) {
-          setSelectedSem(null);
-        }
+        deselectOneLevel();
         return;
       }
       if (g.dataset.type === 'sem') {
