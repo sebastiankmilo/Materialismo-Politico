@@ -117,12 +117,15 @@
   #graph .is-dim{pointer-events:none}
 
   .sem-disc{fill:var(--paper);stroke-width:2.5;transition:stroke-width .2s ease}
-  .sem-prog-bg{fill:none;stroke:var(--line-soft);stroke-width:3}
-  .sem-prog{fill:none;stroke:var(--ok);stroke-width:3;stroke-linecap:round;transition:stroke-dashoffset .35s ease}
+  .sem-prog-bg{fill:none;stroke:var(--line-soft);stroke-width:3;transition:stroke-width .2s ease,stroke .2s ease}
+  .sem-prog{fill:none;stroke:var(--ok);stroke-width:3;stroke-linecap:round;transition:stroke-dashoffset .35s ease,stroke-width .2s ease,stroke .2s ease}
   .sem-id{font-family:var(--serif);font-size:20px;font-weight:700;fill:var(--ink)}
   .sem-label{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;fill:#686d62}
   .sem-pages{font-size:11px;fill:#686d62}
   .sem-node.is-selected .sem-disc,.sem-node.is-focus .sem-disc{stroke-width:4.5}
+  .sem-node.is-selected.is-level-2 .sem-disc{stroke-width:2.5}
+  .sem-node.is-selected.is-level-2 .sem-prog-bg{stroke:var(--ink-soft);stroke-width:5.5}
+  .sem-node.is-selected.is-level-2 .sem-prog{stroke:var(--ink);stroke-width:5.5}
 
   .work-dot{stroke:var(--paper);stroke-width:2}
   .work-halo{fill:none;stroke-width:2.5;opacity:0;transition:opacity .2s ease}
@@ -452,6 +455,7 @@ window.__DATOS_RESPALDO__ = {"semestres": [{"id": 1, "nivel": "Básico", "pagina
 
   var filters = { level: 'all', pillar: 'all', q: '' };
   var selectedSem = null;
+  var selectedLevel = 1;
   var focusedSem = null;
   var keyboardNav = false;
   var selectedWork = null;
@@ -671,9 +675,12 @@ window.__DATOS_RESPALDO__ = {"semestres": [{"id": 1, "nivel": "Básico", "pagina
   function applyGraphState(){
     computeActive();
     var hoverKey = hoverNode ? hoverNode : null;
-    var strong = hoverKey || (selectedWork ? { type: 'work', key: selectedWork } : null);
+    var hoverWork = hoverKey || (selectedWork ? { type: 'work', key: selectedWork } : null);
+    var selectedB = selectedSem !== null && selectedLevel === 2;
+    var strong = hoverWork || (selectedB ? { type: 'sem', key: selectedSem } : null);
     var focus = strong ? focusSets(strong) : { semSet: new Set(), workSet: new Set(), linkSet: new Set(), spineSet: new Set() };
     var hasFocus = !!strong;
+    var selectedIsolation = selectedB && !hoverWork;
 
     var related = (!hasFocus && selectedSem) ? focusSets({ type: 'sem', key: selectedSem }) : null;
 
@@ -681,9 +688,11 @@ window.__DATOS_RESPALDO__ = {"semestres": [{"id": 1, "nivel": "Básico", "pagina
 
     Array.prototype.forEach.call(svg.querySelectorAll('.g-node[data-type="sem"]'), function(g){
       var id = +g.dataset.sem;
+      var isolationSem = selectedIsolation && id === selectedSem;
       g.classList.toggle('is-dim', !ACTIVE.sems.has(id));
       g.classList.toggle('is-focus', hasFocus && focus.semSet.has(id));
-      g.classList.toggle('is-selected', !hasFocus && id === selectedSem);
+      g.classList.toggle('is-selected', id === selectedSem && (!hasFocus || isolationSem));
+      g.classList.toggle('is-level-2', id === selectedSem && selectedLevel === 2);
     });
     Array.prototype.forEach.call(svg.querySelectorAll('.g-node[data-type="work"]'), function(g){
       var id = g.dataset.work;
@@ -903,14 +912,23 @@ window.__DATOS_RESPALDO__ = {"semestres": [{"id": 1, "nivel": "Básico", "pagina
   }
 
   /* ---------------- Selection + refresh ---------------- */
-  function setSelectedSem(id){
+  function setSelectedSem(id, level){
     selectedSem = id;
+    selectedLevel = id === null ? 1 : (level || 1);
     selectedWork = null;
     updateRailActive();
     renderDetail();
     renderInfo();
     applyGraphState();
     renderRecurrent();
+  }
+
+  function clickSemester(id){
+    if (id === selectedSem) {
+      setSelectedSem(id, selectedLevel === 1 ? 2 : 1);
+    } else {
+      setSelectedSem(id, 1);
+    }
   }
 
   function deselectOneLevel(){
@@ -929,6 +947,7 @@ window.__DATOS_RESPALDO__ = {"semestres": [{"id": 1, "nivel": "Básico", "pagina
     var visibleSems = SEMESTERS.filter(function(x){ return levelMatch(x) && booksOf(x).length > 0; });
     if (s && (!levelMatch(s) || booksOf(s).length === 0) && visibleSems.length) {
       selectedSem = visibleSems[0].id;
+      selectedLevel = 1;
       s = SEM_BY_ID[selectedSem];
     }
     if (selectedWork) {
@@ -1036,8 +1055,7 @@ window.__DATOS_RESPALDO__ = {"semestres": [{"id": 1, "nivel": "Básico", "pagina
     railEl.addEventListener('click', function(e){
       var b = e.target.closest('.rail-item');
       if (!b) return;
-      var id = +b.dataset.sem;
-      setSelectedSem(id === selectedSem ? null : id);
+      clickSemester(+b.dataset.sem);
     });
 
     /* detail: alt semesters, clear, checkboxes */
@@ -1132,8 +1150,7 @@ window.__DATOS_RESPALDO__ = {"semestres": [{"id": 1, "nivel": "Básico", "pagina
         return;
       }
       if (g.dataset.type === 'sem') {
-        var semId = +g.dataset.sem;
-        setSelectedSem(semId === selectedSem ? null : semId);
+        clickSemester(+g.dataset.sem);
       } else {
         selectedWork = selectedWork === g.dataset.work ? null : g.dataset.work;
         hoverNode = null;
