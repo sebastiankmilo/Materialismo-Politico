@@ -152,6 +152,7 @@
   }
   .info-apps button:hover{border-color:#aeb4a6}
   .info-apps button span{color:var(--muted)}
+  .info-jump + .info-jump{margin-left:12px}
   .info-jump{
     border:0;background:transparent;padding:0;font:inherit;font-size:13px;font-weight:700;
     color:var(--accent);text-decoration:underline;text-underline-offset:3px;cursor:pointer;
@@ -349,7 +350,7 @@
         </div>
         <div class="graph-info" id="graphInfo" aria-live="polite">Cargando los datos de la ruta…</div>
         <div class="graph-foot">
-          <span class="rec-title" id="recTitle">Obras que vuelven</span>
+          <span class="rec-title" id="recTitle">Todas las obras</span>
           <div class="recurrent" id="recurrentList"></div>
           <div class="legend-inline" aria-label="Pilares">
             <span class="legend-pill"><i style="--c:#6d28d9"></i>Filosofía</span>
@@ -450,7 +451,7 @@ window.__DATOS_RESPALDO__ = {"semestres": [{"id": 1, "nivel": "Básico", "pagina
   function saveDone(){ try { localStorage.setItem(LS_KEY, JSON.stringify(Array.from(done))); } catch (e) {} }
 
   var filters = { level: 'all', pillar: 'all', q: '' };
-  var selectedSem = 1;
+  var selectedSem = null;
   var selectedWork = null;
   var hoverNode = null;
   var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -717,7 +718,11 @@ window.__DATOS_RESPALDO__ = {"semestres": [{"id": 1, "nivel": "Básico", "pagina
       return;
     }
     var s = SEM_BY_ID[selectedSem];
-    if (!s) { graphInfo.innerHTML = ''; return; }
+    if (!s) {
+      graphInfo.innerHTML = '<strong>Ningún semestre seleccionado</strong>' +
+        ' · ' + WORKS.length + ' obras en el plan · elige un semestre en el mapa o en la lista para ver sus lecturas.';
+      return;
+    }
     var sb = booksOf(s);
     var sp = sb.reduce(function(a, b){ return a + b.pages; }, 0);
     var counts = isFiltered()
@@ -725,21 +730,27 @@ window.__DATOS_RESPALDO__ = {"semestres": [{"id": 1, "nivel": "Básico", "pagina
       : (s.books.length + ' lecturas · ' + s.pages + ' páginas');
     graphInfo.innerHTML = '<strong>Semestre ' + s.id + ' · ' + s.level + '</strong>' +
       ' · ' + counts + ' · ≈' + s.weekly + ' págs./semana · avance ' + semesterProgress(s) + ' %' +
-      '<button type="button" class="info-jump" id="jumpToReading">Ver lecturas</button>';
+      '<button type="button" class="info-jump" id="jumpToReading">Ver lecturas</button>' +
+      '<button type="button" class="info-jump" id="clearSemester">Ver todas las obras</button>';
   }
 
   function renderRecurrent(){
     var s = SEM_BY_ID[selectedSem];
-    var titles = {};
-    if (s) booksOf(s).forEach(function(b){ titles[b.title] = true; });
+    var titles = null;
+    if (s) {
+      titles = {};
+      booksOf(s).forEach(function(b){ titles[b.title] = true; });
+    }
     var list = WORKS.filter(function(w){
-        return ACTIVE.works.has(w.id) && titles[w.title];
+        return ACTIVE.works.has(w.id) && (!titles || titles[w.title]);
       })
       .sort(function(a, b){ return (b.apps.length - a.apps.length) || (b.pages - a.pages); });
     var titleEl = document.getElementById('recTitle');
     if (titleEl) {
-      titleEl.textContent = s ? ('Obras de S' + s.id) : 'Obras';
-      titleEl.title = 'Todas las lecturas del semestre; ×N indica que la obra vuelve en N semestres.';
+      titleEl.textContent = s ? ('Obras de S' + s.id) : 'Todas las obras';
+      titleEl.title = s
+        ? 'Todas las lecturas del semestre; ×N indica que la obra vuelve en N semestres.'
+        : 'Todas las obras del plan; ×N indica que la obra vuelve en N semestres.';
     }
     if (!list.length) {
       recurrentList.innerHTML = '<span class="rec-none">No hay lecturas de este semestre con el filtro actual.</span>';
@@ -836,7 +847,11 @@ window.__DATOS_RESPALDO__ = {"semestres": [{"id": 1, "nivel": "Básico", "pagina
 
   function renderDetail(){
     var s = SEM_BY_ID[selectedSem];
-    if (!s) return;
+    if (!s) {
+      detailEl.innerHTML = '<div class="empty"><strong>Elige un semestre para ver sus lecturas.</strong>' +
+        '<p>Haz clic en un semestre del mapa o de la lista. Mientras no elijas ninguno, en el panel de arriba se muestran todas las obras del plan.</p></div>';
+      return;
+    }
     var books = booksOf(s);
     var head = '<div class="detail-head">' +
       '<div><h3>Semestre ' + s.id + ' · ' + s.level + '</h3>' +
@@ -985,7 +1000,8 @@ window.__DATOS_RESPALDO__ = {"semestres": [{"id": 1, "nivel": "Básico", "pagina
     railEl.addEventListener('click', function(e){
       var b = e.target.closest('.rail-item');
       if (!b) return;
-      setSelectedSem(+b.dataset.sem);
+      var id = +b.dataset.sem;
+      setSelectedSem(id === selectedSem ? null : id);
     });
 
     /* detail: alt semesters, clear, checkboxes */
@@ -1013,6 +1029,10 @@ window.__DATOS_RESPALDO__ = {"semestres": [{"id": 1, "nivel": "Básico", "pagina
     graphInfo.addEventListener('click', function(e){
       if (e.target.closest('#jumpToReading')) {
         document.getElementById('lecturas').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+        return;
+      }
+      if (e.target.closest('#clearSemester')) {
+        setSelectedSem(null);
         return;
       }
       var b = e.target.closest('button[data-sem]');
@@ -1069,7 +1089,8 @@ window.__DATOS_RESPALDO__ = {"semestres": [{"id": 1, "nivel": "Básico", "pagina
         return;
       }
       if (g.dataset.type === 'sem') {
-        setSelectedSem(+g.dataset.sem);
+        var semId = +g.dataset.sem;
+        setSelectedSem(semId === selectedSem ? null : semId);
       } else {
         selectedWork = selectedWork === g.dataset.work ? null : g.dataset.work;
         hoverNode = null;
@@ -1196,7 +1217,6 @@ window.__DATOS_RESPALDO__ = {"semestres": [{"id": 1, "nivel": "Básico", "pagina
     WORKS.forEach(function(w){ WORK_BY_ID[w.id] = w; });
     SEM_POS = SEMESTERS.map(function(s, i){ return { x: semX(i), y: semY(i) }; });
     NODES = layoutWorks();
-    selectedSem = SEMESTERS[0].id;
     var meta = document.getElementById('mastMeta');
     if (meta) {
       var obligatorias = ALL_BOOKS.filter(function(b){ return b.pages > 0; }).length;
