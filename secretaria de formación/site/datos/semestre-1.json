@@ -1,8 +1,8 @@
 {
   "id": 1,
   "nivel": "Básico",
-  "paginas": 372,
-  "paginas_semana": 23,
+  "paginas": 314,
+  "paginas_semana": 20,
   "semanas": 16,
   "carga_declarada": 452,
   "paginas_semana_declarada": 28,
@@ -51,17 +51,6 @@
       "modalidad": "Troncal",
       "detalle": "Libro completo.",
       "objetivo": "Punto de partida del comunismo organizado; distinguir izquierda definida de «izquierda indefinida» (Dec. 4 y 8)."
-    },
-    {
-      "id": "s1-4",
-      "titulo": "Iberofonía y socialismo",
-      "autor": "Santiago Armesilla",
-      "pilar": "politologia",
-      "paginas": 58,
-      "rango": "9–66",
-      "modalidad": "Troncal",
-      "detalle": "Cap. I y II (pp. 9–66)",
-      "objetivo": "Conocer el concepto de Iberofonía y el proyecto de Paniberismo Socialista como plataforma geopolítica (Dec. 2 y 3)."
     },
     {
       "id": "s1-5",

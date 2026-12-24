@@ -1,6 +1,18 @@
 {
   "lecturas": [
     {
+      "id": "pend-iberofonia-y-socialismo",
+      "titulo": "Iberofonía y socialismo",
+      "autor": "Santiago Armesilla",
+      "pilar": "politologia",
+      "paginas": 58,
+      "rango": "9–66",
+      "modalidad": "Troncal",
+      "detalle": "Cap. I y II (pp. 9–66)",
+      "objetivo": "Conocer el concepto de Iberofonía y el proyecto de Paniberismo Socialista como plataforma geopolítica (Dec. 2 y 3).",
+      "bloque_tabla": "S1"
+    },
+    {
       "id": "pend-que-es-la-ciencia",
       "titulo": "¿Qué es la ciencia?",
       "autor": "Gustavo Bueno",
